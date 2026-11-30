@@ -26,7 +26,6 @@
             android:textSize="24sp"
             android:textStyle="bold" />
 
-        <!-- grupo datos del alumno -->
         <LinearLayout
             android:id="@+id/llDatosAlumno"
             android:layout_width="match_parent"
@@ -90,6 +89,55 @@
                 android:layout_height="wrap_content"
                 android:hint="Escribe tu teléfono"
                 android:inputType="phone" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llPreferencias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvPreferencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Preferencias de comunicación"
+                android:textColor="@color/azul_oscuro"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/llFilaNotificaciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaNotificaciones"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Recibir notificaciones de la academia"
+                    android:textColor="@color/gris"
+                    android:textSize="14sp" />
+
+                <Switch
+                    android:id="@+id/swNotificaciones"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/cbInformacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Deseo recibir información sobre próximos talleres" />
 
         </LinearLayout>
 
