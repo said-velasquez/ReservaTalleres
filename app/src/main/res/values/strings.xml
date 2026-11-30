@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">ReservaTalleres</string>
+
+    <!-- opciones del spinner de talleres (segunda pantalla) -->
+    <string-array name="talleres">
+        <item>Selecciona un taller</item>
+        <item>Programación Android</item>
+        <item>Diseño gráfico</item>
+        <item>Fotografía</item>
+        <item>Robótica</item>
+    </string-array>
+</resources>
