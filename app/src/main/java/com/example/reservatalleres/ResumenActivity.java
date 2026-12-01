@@ -1,6 +1,7 @@
 package com.example.reservatalleres;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +10,19 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class ResumenActivity extends AppCompatActivity {
+
+    private TextView tvNombre;
+    private TextView tvCorreo;
+    private TextView tvTelefono;
+    private TextView tvNotificaciones;
+    private TextView tvInformacion;
+    private TextView tvTaller;
+    private TextView tvModalidad;
+    private TextView tvPlazas;
+    private TextView tvMaterial;
+    private TextView tvCertificado;
+    private TextView tvFecha;
+    private TextView tvHora;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +34,19 @@ public class ResumenActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        /*bloque conexión XML*/
+        tvNombre = findViewById(R.id.tvNombre);
+        tvCorreo = findViewById(R.id.tvCorreo);
+        tvTelefono = findViewById(R.id.tvTelefono);
+        tvNotificaciones = findViewById(R.id.tvNotificaciones);
+        tvInformacion = findViewById(R.id.tvInformacion);
+        tvTaller = findViewById(R.id.tvTaller);
+        tvModalidad = findViewById(R.id.tvModalidad);
+        tvPlazas = findViewById(R.id.tvPlazas);
+        tvMaterial = findViewById(R.id.tvMaterial);
+        tvCertificado = findViewById(R.id.tvCertificado);
+        tvFecha = findViewById(R.id.tvFecha);
+        tvHora = findViewById(R.id.tvHora);
     }
 }
