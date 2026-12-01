@@ -82,5 +82,16 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
+        btnLimpiar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                etNombre.setText("");
+                etCorreo.setText("");
+                etTelefono.setText("");
+                swNotificaciones.setChecked(false);
+                cbInformacion.setChecked(false);
+            }
+        });
     }
 }
