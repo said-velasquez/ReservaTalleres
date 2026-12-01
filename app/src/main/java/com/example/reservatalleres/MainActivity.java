@@ -1,5 +1,7 @@
 package com.example.reservatalleres;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -59,7 +61,17 @@ public class MainActivity extends AppCompatActivity {
                 } else if (telefono.equals("")) {
                     Toast.makeText(MainActivity.this, "Introduce un teléfono de contacto", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(MainActivity.this, "Datos correctos", Toast.LENGTH_SHORT).show();
+                    SharedPreferences prefs = getSharedPreferences("reserva", MODE_PRIVATE);
+                    SharedPreferences.Editor editor = prefs.edit();
+                    editor.putString("nombre", nombre);
+                    editor.putString("correo", correo);
+                    editor.putString("telefono", telefono);
+                    editor.putBoolean("notificaciones", swNotificaciones.isChecked());
+                    editor.putBoolean("informacion", cbInformacion.isChecked());
+                    editor.apply();
+
+                    Intent i = new Intent(MainActivity.this, ReservaActivity.class);
+                    startActivity(i);
                 }
             }
         });
