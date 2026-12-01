@@ -47,6 +47,13 @@ public class MainActivity extends AppCompatActivity {
         btnContinuar = findViewById(R.id.btnContinuar);
         btnLimpiar = findViewById(R.id.btnLimpiar);
 
+        SharedPreferences prefs = getSharedPreferences("reserva", MODE_PRIVATE);
+        etNombre.setText(prefs.getString("nombre", ""));
+        etCorreo.setText(prefs.getString("correo", ""));
+        etTelefono.setText(prefs.getString("telefono", ""));
+        swNotificaciones.setChecked(prefs.getBoolean("notificaciones", false));
+        cbInformacion.setChecked(prefs.getBoolean("informacion", false));
+
         btnContinuar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
