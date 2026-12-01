@@ -1,5 +1,6 @@
 package com.example.reservatalleres;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -48,5 +49,22 @@ public class ResumenActivity extends AppCompatActivity {
         tvCertificado = findViewById(R.id.tvCertificado);
         tvFecha = findViewById(R.id.tvFecha);
         tvHora = findViewById(R.id.tvHora);
+
+        SharedPreferences prefs = getSharedPreferences("reserva", MODE_PRIVATE);
+        tvNombre.setText("Nombre: " + prefs.getString("nombre", ""));
+        tvCorreo.setText("Correo: " + prefs.getString("correo", ""));
+        tvTelefono.setText("Teléfono: " + prefs.getString("telefono", ""));
+
+        if (prefs.getBoolean("notificaciones", false)) {
+            tvNotificaciones.setText("Notificaciones: Activadas");
+        } else {
+            tvNotificaciones.setText("Notificaciones: Desactivadas");
+        }
+
+        if (prefs.getBoolean("informacion", false)) {
+            tvInformacion.setText("Información de talleres: Sí");
+        } else {
+            tvInformacion.setText("Información de talleres: No");
+        }
     }
 }
