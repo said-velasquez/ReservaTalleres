@@ -89,6 +89,62 @@
 
             </RadioGroup>
         </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTituloServicios"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Servicios adicionales"
+                android:textColor="@color/azul_oscuro"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbMaterial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Necesito material para el taller" />
+
+            <CheckBox
+                android:id="@+id/cbCertificado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Quiero recibir un certificado" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTituloPlazas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Número de plazas"
+                android:textColor="@color/azul_oscuro"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etPlazas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Entre 1 y 10"
+                android:inputType="number"
+                android:maxLength="2" />
+
+        </LinearLayout>
     </LinearLayout>
 
 </ScrollView>
