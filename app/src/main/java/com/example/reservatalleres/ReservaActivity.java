@@ -20,6 +20,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Calendar;
+
 public class ReservaActivity extends AppCompatActivity {
 
     private Spinner spTaller;
@@ -106,6 +108,32 @@ public class ReservaActivity extends AppCompatActivity {
                     Intent i = new Intent(ReservaActivity.this, ResumenActivity.class);
                     startActivity(i);
                 }
+            }
+        });
+
+        btnAnterior.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                guardarReserva();
+                Intent i = new Intent(ReservaActivity.this, MainActivity.class);
+                startActivity(i);
+            }
+        });
+
+        btnLimpiar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                spTaller.setSelection(0);
+                rgModalidad.clearCheck();
+                etPlazas.setText("");
+                cbMaterial.setChecked(false);
+                cbCertificado.setChecked(false);
+                cbCondiciones.setChecked(false);
+
+                Calendar hoy = Calendar.getInstance();
+                dpFecha.updateDate(hoy.get(Calendar.YEAR), hoy.get(Calendar.MONTH), hoy.get(Calendar.DAY_OF_MONTH));
+                tpHora.setHour(hoy.get(Calendar.HOUR_OF_DAY));
+                tpHora.setMinute(hoy.get(Calendar.MINUTE));
             }
         });
 
