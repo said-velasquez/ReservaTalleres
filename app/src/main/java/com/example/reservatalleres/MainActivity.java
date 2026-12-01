@@ -1,10 +1,13 @@
 package com.example.reservatalleres;
 
 import android.os.Bundle;
+import android.util.Patterns;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Switch;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,5 +44,24 @@ public class MainActivity extends AppCompatActivity {
         cbInformacion = findViewById(R.id.cbInformacion);
         btnContinuar = findViewById(R.id.btnContinuar);
         btnLimpiar = findViewById(R.id.btnLimpiar);
+
+        btnContinuar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String nombre = etNombre.getText().toString().trim();
+                String correo = etCorreo.getText().toString().trim();
+                String telefono = etTelefono.getText().toString().trim();
+
+                if (nombre.equals("")) {
+                    Toast.makeText(MainActivity.this, "El nombre no puede estar vacío", Toast.LENGTH_SHORT).show();
+                } else if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+                    Toast.makeText(MainActivity.this, "El correo no tiene un formato válido", Toast.LENGTH_SHORT).show();
+                } else if (telefono.equals("")) {
+                    Toast.makeText(MainActivity.this, "Introduce un teléfono de contacto", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "Datos correctos", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 }
