@@ -1,8 +1,12 @@
 package com.example.reservatalleres;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +28,8 @@ public class ResumenActivity extends AppCompatActivity {
     private TextView tvCertificado;
     private TextView tvFecha;
     private TextView tvHora;
+    private Button btnVolver;
+    private Button btnEnviar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +55,8 @@ public class ResumenActivity extends AppCompatActivity {
         tvCertificado = findViewById(R.id.tvCertificado);
         tvFecha = findViewById(R.id.tvFecha);
         tvHora = findViewById(R.id.tvHora);
+        btnVolver = findViewById(R.id.btnVolver);
+        btnEnviar = findViewById(R.id.btnEnviar);
 
         SharedPreferences prefs = getSharedPreferences("reserva", MODE_PRIVATE);
         tvNombre.setText("Nombre: " + prefs.getString("nombre", ""));
@@ -85,5 +93,20 @@ public class ResumenActivity extends AppCompatActivity {
 
         tvFecha.setText("Fecha: " + prefs.getString("fecha", ""));
         tvHora.setText("Hora: " + prefs.getString("hora", ""));
+
+        btnVolver.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(ResumenActivity.this, ReservaActivity.class);
+                startActivity(i);
+            }
+        });
+
+        btnEnviar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(ResumenActivity.this, "Reserva enviada correctamente", Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }
