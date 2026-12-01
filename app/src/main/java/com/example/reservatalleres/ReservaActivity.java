@@ -1,6 +1,7 @@
 package com.example.reservatalleres;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.DatePicker;
@@ -9,6 +10,7 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TimePicker;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -53,6 +55,27 @@ public class ReservaActivity extends AppCompatActivity {
         btnRevisar = findViewById(R.id.btnRevisar);
 
         tpHora.setIs24HourView(true);
+
+        btnRevisar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String textoPlazas = etPlazas.getText().toString().trim();
+                int plazas = 0;
+                if (!textoPlazas.equals("")) {
+                    plazas = Integer.parseInt(textoPlazas);
+                }
+
+                if (spTaller.getSelectedItemPosition() == 0) {
+                    Toast.makeText(ReservaActivity.this, "Selecciona un taller", Toast.LENGTH_SHORT).show();
+                } else if (rgModalidad.getCheckedRadioButtonId() == -1) {
+                    Toast.makeText(ReservaActivity.this, "Selecciona una modalidad", Toast.LENGTH_SHORT).show();
+                } else if (plazas < 1 || plazas > 10) {
+                    Toast.makeText(ReservaActivity.this, "El número de plazas debe estar entre 1 y 10", Toast.LENGTH_SHORT).show();
+                } else if (!cbCondiciones.isChecked()) {
+                    Toast.makeText(ReservaActivity.this, "Tienes que aceptar las condiciones de inscripción", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
