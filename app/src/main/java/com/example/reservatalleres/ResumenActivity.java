@@ -66,5 +66,24 @@ public class ResumenActivity extends AppCompatActivity {
         } else {
             tvInformacion.setText("Información de talleres: No");
         }
+
+        tvTaller.setText("Taller: " + prefs.getString("taller", ""));
+        tvModalidad.setText("Modalidad: " + prefs.getString("modalidad", ""));
+        tvPlazas.setText("Plazas: " + prefs.getString("plazas", ""));
+
+        if (prefs.getBoolean("material", false)) {
+            tvMaterial.setText("Material: Sí");
+        } else {
+            tvMaterial.setText("Material: No");
+        }
+
+        if (prefs.getBoolean("certificado", false)) {
+            tvCertificado.setText("Certificado: Sí");
+        } else {
+            tvCertificado.setText("Certificado: No");
+        }
+
+        tvFecha.setText("Fecha: " + prefs.getString("fecha", ""));
+        tvHora.setText("Hora: " + prefs.getString("hora", ""));
     }
 }
