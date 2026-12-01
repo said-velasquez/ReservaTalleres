@@ -58,6 +58,32 @@ public class ReservaActivity extends AppCompatActivity {
 
         tpHora.setIs24HourView(true);
 
+        SharedPreferences prefs = getSharedPreferences("reserva", MODE_PRIVATE);
+        spTaller.setSelection(prefs.getInt("tallerPosicion", 0));
+        String modalidad = prefs.getString("modalidad", "");
+        if (modalidad.equals("Presencial")) {
+            rbPresencial.setChecked(true);
+        } else if (modalidad.equals("Online")) {
+            rbOnline.setChecked(true);
+        }
+        etPlazas.setText(prefs.getString("plazas", ""));
+        cbMaterial.setChecked(prefs.getBoolean("material", false));
+        cbCertificado.setChecked(prefs.getBoolean("certificado", false));
+        cbCondiciones.setChecked(prefs.getBoolean("condiciones", false));
+
+        int anio = prefs.getInt("anio", 0);
+        if (anio != 0) {
+            int mes = prefs.getInt("mes", 0);
+            int dia = prefs.getInt("dia", 0);
+            dpFecha.updateDate(anio, mes, dia);
+        }
+        int horas = prefs.getInt("horas", -1);
+        if (horas != -1) {
+            int minutos = prefs.getInt("minutos", -1);
+            tpHora.setHour(horas);
+            tpHora.setMinute(minutos);
+        }
+
         btnRevisar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
