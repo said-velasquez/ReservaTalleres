@@ -1,5 +1,7 @@
 package com.example.reservatalleres;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -73,6 +75,10 @@ public class ReservaActivity extends AppCompatActivity {
                     Toast.makeText(ReservaActivity.this, "El número de plazas debe estar entre 1 y 10", Toast.LENGTH_SHORT).show();
                 } else if (!cbCondiciones.isChecked()) {
                     Toast.makeText(ReservaActivity.this, "Tienes que aceptar las condiciones de inscripción", Toast.LENGTH_SHORT).show();
+                } else {
+                    guardarReserva();
+                    Intent i = new Intent(ReservaActivity.this, ResumenActivity.class);
+                    startActivity(i);
                 }
             }
         });
@@ -82,5 +88,62 @@ public class ReservaActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    private void guardarReserva() {
+        String taller = spTaller.getSelectedItem().toString();
+        int tallerPosicion = spTaller.getSelectedItemPosition();
+        String modalidad = "";
+        if (rbPresencial.isChecked()) {
+            modalidad = "Presencial";
+        } else if (rbOnline.isChecked()) {
+            modalidad = "Online";
+        }
+        String plazas = etPlazas.getText().toString().trim();
+
+        int dia = dpFecha.getDayOfMonth();
+        int mes = dpFecha.getMonth();
+        int anio = dpFecha.getYear();
+        int mesReal = mes + 1;
+
+        String textoDia = "" + dia;
+        if (dia < 10) {
+            textoDia = "0" + dia;
+        }
+        String textoMes = "" + mesReal;
+        if (mesReal < 10) {
+            textoMes = "0" + mesReal;
+        }
+        String fecha = textoDia + "/" + textoMes + "/" + anio;
+
+        int horas = tpHora.getHour();
+        int minutos = tpHora.getMinute();
+        String textoHoras = "" + horas;
+        if (horas < 10) {
+            textoHoras = "0" + horas;
+        }
+        String textoMinutos = "" + minutos;
+        if (minutos < 10) {
+            textoMinutos = "0" + minutos;
+        }
+        String hora = textoHoras + ":" + textoMinutos;
+
+        SharedPreferences prefs = getSharedPreferences("reserva", MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString("taller", taller);
+        editor.putInt("tallerPosicion", tallerPosicion);
+        editor.putString("modalidad", modalidad);
+        editor.putString("plazas", plazas);
+        editor.putBoolean("material", cbMaterial.isChecked());
+        editor.putBoolean("certificado", cbCertificado.isChecked());
+        editor.putBoolean("condiciones", cbCondiciones.isChecked());
+        editor.putString("fecha", fecha);
+        editor.putInt("dia", dia);
+        editor.putInt("mes", mes);
+        editor.putInt("anio", anio);
+        editor.putString("hora", hora);
+        editor.putInt("horas", horas);
+        editor.putInt("minutos", minutos);
+        editor.apply();
     }
 }
